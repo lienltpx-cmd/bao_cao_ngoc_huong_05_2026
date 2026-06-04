@@ -98,6 +98,7 @@ const risks: TableRow[] = [
   { 'Mức độ': 'Cao', 'Rủi ro': 'Average position tụt toàn site 1,7 bậc', 'Bằng chứng': 'Từ 5,3 xuống 7,0. Desktop từ 8,73 lên 11,80', 'Hành động xử lý': 'Rà soát trang tụt nhiều nhất, kiểm tra đối thủ tăng ranking.', 'Trạng thái': 'Theo dõi' },
   { 'Mức độ': 'Trung bình', 'Rủi ro': 'Key events biến động bất thường', 'Bằng chứng': 'Báo cáo ghi nhận biến động mạnh giữa T4 và T5', 'Hành động xử lý': 'Kiểm tra GA4 event tracking và Google Tag Manager.', 'Trạng thái': 'Kiểm tra' },
   { 'Mức độ': 'Trung bình', 'Rủi ro': 'Impressions giảm -18,7%', 'Bằng chứng': '270.693 xuống 219.984', 'Hành động xử lý': 'Theo dõi daily data GSC trong T6, kiểm tra algorithm/penalty nếu tiếp tục giảm.', 'Trạng thái': 'Theo dõi' },
+  { 'Mức độ': 'Trung bình', 'Rủi ro': 'Ảnh hưởng Google May 2026 Core Update', 'Bằng chứng': 'Rollout 21/05–02/06 trùng giai đoạn ranking biến động cuối tháng', 'Hành động xử lý': 'Tách daily GSC trước/sau 21/05, ưu tiên audit nội dung dịch vụ/giá bị tụt.', 'Trạng thái': 'Theo dõi' },
   { 'Mức độ': 'Thấp', 'Rủi ro': 'Blog tăng traffic nhưng trang dịch vụ không hưởng lợi', 'Bằng chứng': 'Top 10 trang về clicks đều là blog', 'Hành động xử lý': 'Tăng internal link và CTA sang trang dịch vụ.', 'Trạng thái': 'Dài hạn' },
 ];
 
@@ -106,6 +107,7 @@ const actionPlan: TableRow[] = [
   { 'Ưu tiên': 'Cao', 'Hạng mục': 'Tối ưu CTR Homepage', 'Việc cần làm': 'Viết lại title/meta description homepage; so sánh snippet với đối thủ; thêm từ khóa thương hiệu + dịch vụ nổi bật', 'Lý do': 'Homepage pos 3,7 nhưng CTR 0,37%', 'Kết quả kỳ vọng': 'CTR tăng lên 2-3%, thêm 100+ clicks/tháng' },
   { 'Ưu tiên': 'Cao', 'Hạng mục': 'Kiểm tra GA4 event tracking', 'Việc cần làm': 'Rà soát event configuration trong GA4 và Google Tag Manager', 'Lý do': 'Key events biến động bất thường, dữ liệu conversion proxy chưa chắc', 'Kết quả kỳ vọng': 'Có dữ liệu conversion proxy chính xác' },
   { 'Ưu tiên': 'Cao', 'Hạng mục': "Đẩy 'phun môi collagen' vào Top 10", 'Việc cần làm': 'Internal link từ bài blog liên quan, bổ sung FAQ schema, cập nhật nội dung trang giá', 'Lý do': 'Pos 11, intent dịch vụ rõ', 'Kết quả kỳ vọng': 'Vào Top 10, thêm click từ keyword dịch vụ' },
+  { 'Ưu tiên': 'T.Bình', 'Hạng mục': 'Phân tích ảnh hưởng core update', 'Việc cần làm': 'Tách dữ liệu GSC theo 3 giai đoạn: 01–20/05, 21–31/05, 03–15/06; lọc page/query tụt mạnh sau 21/05.', 'Lý do': 'May 2026 Core Update rollout 21/05–02/06, có thể ảnh hưởng ranking cuối tháng.', 'Kết quả kỳ vọng': 'Xác định nhóm URL/query bị update ảnh hưởng để ưu tiên audit nội dung.' },
   { 'Ưu tiên': 'T.Bình', 'Hạng mục': 'Update content trang nốt ruồi nọng cằm', 'Việc cần làm': 'Bổ sung heading, mở rộng semantic content, tối ưu on-page', 'Lý do': 'Mất 123 clicks do pos tụt 5,15 lên 8,20', 'Kết quả kỳ vọng': 'Phục hồi vị trí và clicks trong T7' },
   { 'Ưu tiên': 'T.Bình', 'Hạng mục': 'Internal link blog → dịch vụ', 'Việc cần làm': 'Thêm CTA và link dịch vụ vào 5 bài blog traffic cao nhất', 'Lý do': 'Traffic blog nhiều nhưng trang dịch vụ không hưởng lợi', 'Kết quả kỳ vọng': 'Tăng traffic trang dịch vụ 10-20% trong 2 tháng' },
   { 'Ưu tiên': 'T.Bình', 'Hạng mục': "Tối ưu trang 'phun mí vi chạm'", 'Việc cần làm': 'Cập nhật kỹ thuật, so sánh, hình ảnh thực tế, kiểm tra đối thủ', 'Lý do': 'Tụt từ 27 xuống 52', 'Kết quả kỳ vọng': 'Quay lại Top 30, tiến tới Top 20 trong T7' },
@@ -116,7 +118,7 @@ function App() {
   const [isCopied, setIsCopied] = useState(false);
   const [agencyLogoUrl] = useState('https://vinalink.com/uploaded/logo/logo.png');
 
-  const generateStaticHTML = () => {
+  const generateStaticHTML = async () => {
     const reportContent = document.getElementById('report-container');
     if (!reportContent) return '';
 
@@ -124,9 +126,27 @@ function App() {
     clone.querySelectorAll('.no-print').forEach((el) => el.remove());
 
     let styles = '';
-    document.querySelectorAll('style, link[rel="stylesheet"]').forEach((styleNode) => {
+    
+    // Copy existing style tags
+    document.querySelectorAll('style').forEach((styleNode) => {
       styles += `${styleNode.outerHTML}\n`;
     });
+
+    // Fetch and inline all external stylesheets
+    const links = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+    for (const link of links) {
+      const href = link.getAttribute('href');
+      if (href) {
+        try {
+          const response = await fetch(href);
+          const cssText = await response.text();
+          styles += `<style>${cssText}</style>\n`;
+        } catch (err) {
+          console.warn('Failed to fetch stylesheet:', href, err);
+          styles += `${link.outerHTML}\n`;
+        }
+      }
+    }
 
     return `<!DOCTYPE html>
 <html lang="vi">
@@ -146,8 +166,9 @@ function App() {
 </html>`;
   };
 
-  const handleDownloadHTML = () => {
-    const blob = new Blob([generateStaticHTML()], { type: 'text/html' });
+  const handleDownloadHTML = async () => {
+    const htmlContent = await generateStaticHTML();
+    const blob = new Blob([htmlContent], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -159,7 +180,8 @@ function App() {
   };
 
   const handleCopyHTML = async () => {
-    await navigator.clipboard.writeText(generateStaticHTML());
+    const htmlContent = await generateStaticHTML();
+    await navigator.clipboard.writeText(htmlContent);
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
   };
@@ -178,6 +200,7 @@ function App() {
           image: { type: 'jpeg' as const, quality: 0.98 },
           html2canvas: { scale: 2, useCORS: true },
           jsPDF: { unit: 'mm' as const, format: 'a4', orientation: 'landscape' as const },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
         })
         .from(reportContent)
         .save();
@@ -214,6 +237,7 @@ function App() {
           <Insight tone="warning">Tháng 5 chứng kiến sự phân hóa rõ rệt: GA4 sessions tăng nhẹ nhưng GSC clicks giảm. Average position tụt gần 2 bậc là tín hiệu cần ưu tiên điều tra trong tháng 6.</Insight>
         </Section>
         <VisibilitySection />
+        <CoreUpdateSection />
         <TrafficSection />
         <ValueSection />
         <KeywordSection />
@@ -290,14 +314,61 @@ function VisibilitySection() {
   );
 }
 
+function CoreUpdateSection() {
+  return (
+    <Section title="3A. Tác Động Google May 2026 Core Update" icon={<ShieldAlert size={18} />} subtitle="Ảnh hưởng từ thuật toán cốt lõi của Google">
+      <div className="glass-card p-5 bg-rose-50/20 border-l-4 border-l-brand-red">
+        <h3 className="text-xs font-black uppercase tracking-widest text-brand-red mb-2">Bối cảnh thuật toán</h3>
+        <p className="text-sm leading-relaxed text-slate-700">
+          Theo Search Engine Roundtable, Google May 2026 Broad Core Update được công bố ngày <strong>21/05/2026</strong> và hoàn tất rollout ngày <strong>02/06/2026</strong>. Bài viết ghi nhận update kéo dài khoảng 12 ngày, có biến động ranking mạnh trong các đợt cuối tháng 5 và tiếp tục tăng mạnh vào ngày 02/06, ngay trước khi Google xác nhận hoàn tất.
+        </p>
+        <p className="text-xs text-slate-500 font-bold mt-2">
+          Nguồn tham khảo: <a href="https://www.seroundtable.com/google-may-2026-core-update-done-41435.html" target="_blank" rel="noopener noreferrer" className="text-brand-navy hover:underline">Search Engine Roundtable - Google May 2026 Core Update completed</a>.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        <SignalCard
+          tone="danger"
+          title="Tác động có khả năng liên quan"
+          items={[
+            "Impressions giảm -18,7% và average position tụt từ 5,3 xuống 7,0 trùng với giai đoạn Google rollout core update từ 21/05.",
+            "Nhóm keyword transactional về giá dịch vụ tụt mạnh: 'Bảng giá phun môi' 11→61, 'Phun môi bao nhiêu tiền' 13→46.",
+            "Desktop tụt sâu từ 8,73 lên 11,80, cho thấy SERP có thể đã được tái phân bổ sau update."
+          ]}
+        />
+        <SignalCard
+          tone="focus"
+          title="Giới hạn kết luận"
+          items={[
+            "Không nên kết luận toàn bộ suy giảm tháng 5 do core update, vì update chỉ bắt đầu từ 21/05/2026.",
+            "Cần tách daily GSC trước/sau 21/05 để xác định mức giảm xảy ra trước rollout hay sau rollout.",
+            "GA4 sessions tăng +7% trong khi GSC clicks giảm, nên cần kiểm tra thêm channel grouping và tracking."
+          ]}
+        />
+        <SignalCard
+          tone="success"
+          title="Hướng xử lý theo core update"
+          items={[
+            "Ưu tiên cải thiện nội dung hữu ích, rõ intent, có thông tin giá/dịch vụ cập nhật và bằng chứng thực tế.",
+            "Không xử lý theo hướng “vá kỹ thuật” đơn thuần; core update thường đánh giá chất lượng tổng thể và độ phù hợp nội dung.",
+            "Theo dõi thêm dữ liệu 03–15/06 để xem website phục hồi, đi ngang hay tiếp tục giảm sau khi rollout hoàn tất."
+          ]}
+        />
+      </div>
+
+      <Insight tone="warning">
+        Kết luận tác động: May 2026 Core Update là yếu tố giải thích hợp lý cho biến động ranking cuối tháng 5, đặc biệt ở nhóm từ khóa dịch vụ/giá. Tuy nhiên, báo cáo cần đánh dấu đây là giả thuyết có bằng chứng thời điểm, chưa phải kết luận nhân quả nếu chưa có phân tích daily GSC theo mốc 21/05 và 02/06.
+      </Insight>
+    </Section>
+  );
+}
+
 function TrafficSection() {
   return (
     <Section title="4. Phân Tích Traffic" icon={<MousePointer2 size={18} />} subtitle="Khả năng hiển thị có chuyển hóa thành lượt truy cập thật không?">
       <Insight tone="neutral">Tổng clicks tháng 5 đạt 5.205, giảm -12,6% so với tháng 4. CTR trung bình cải thiện nhẹ từ 2,20% lên 2,37%, nhưng Top traffic vẫn chủ yếu đến từ blog thông tin thay vì trang dịch vụ.</Insight>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="space-y-3"><h3 className="subhead">Top trang kéo traffic nhất</h3><DataTable rows={topPages} compact /></div>
-        <div className="space-y-3"><h3 className="subhead">Trang impression cao nhưng CTR thấp</h3><DataTable rows={ctrPages} compact /></div>
-      </div>
+      <div className="space-y-3"><h3 className="subhead">Top trang kéo traffic nhất</h3><DataTable rows={topPages} /></div>
       <SignalCard tone="danger" title="Trang mất clicks nhiều nhất" items={["/y-nghia-tung-vi-tri-cua-not-ruoi-duoi-nong-cam-phu-nu.html: giảm 123 clicks, position 5,15 lên 8,20", "/van-menh-cua-not-ruoi-canh-mui-trai-phu-nu.html: giảm 79 clicks", "/long-may-moc-o-an-duong-co-tot-khong.html: giảm 62 clicks, position 7,45 lên 12,31"]} />
     </Section>
   );
@@ -338,6 +409,10 @@ function LandingPageSection() {
         <SignalCard tone="danger" title="Trang mất hiệu quả" items={["/y-nghia-tung-vi-tri-cua-not-ruoi-duoi-nong-cam-phu-nu.html mất 123 clicks", "/van-menh-cua-not-ruoi-canh-mui-trai-phu-nu.html mất 79 clicks", "/long-may-moc-o-an-duong-co-tot-khong.html mất 62 clicks"]} />
         <SignalCard tone="focus" title="Cơ hội lớn nhất" items={["Homepage pos 3,66 nhưng CTR chỉ 0,37%", "CTR kỳ vọng với vị trí này nên cao hơn nhiều", "Cần tối ưu title/meta description và snippet ngay"]} />
       </div>
+      <div className="mt-6">
+        <DataTable rows={ctrPages} />
+      </div>
+      <Insight tone="warning">Cơ hội lớn nhất: Homepage đang ở vị trí 3,66 trung bình nhưng CTR chỉ 0,37%. Cần kiểm tra và tối ưu title/meta description ngay.</Insight>
     </Section>
   );
 }

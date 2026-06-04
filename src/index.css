@@ -81,6 +81,9 @@
   header {
     position: static !important;
   }
+  section {
+    break-inside: avoid;
+  }
 }
 
 body {
