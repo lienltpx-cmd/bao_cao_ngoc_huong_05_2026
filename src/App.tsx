@@ -434,7 +434,7 @@ function Appendix() {
     <section className="rounded-[2rem] bg-brand-navy text-white p-8 shadow-xl mb-10">
       <p className="text-[10px] font-black uppercase tracking-[0.25em] text-blue-200 mb-3">Phụ lục: Tóm tắt cho quản lý</p>
       <p className="text-lg leading-relaxed">Tháng 5/2026, ngochuong.net ghi nhận 5.205 clicks và 219.984 impressions từ GSC, giảm lần lượt 12,6% và 18,7% so với tháng 4. Average position tụt từ 5,3 xuống 7,0. GA4 ghi nhận 7.386 sessions, tăng nhẹ +7%, nhưng dữ liệu key events cần kiểm tra tracking. Điểm tích cực: Top 20 tăng từ 33 lên 42 từ khóa; một số keyword dịch vụ phục hồi mạnh. Rủi ro lớn nhất: 'Bảng giá phun môi' tụt từ vị trí 11 xuống 61. Tháng 6 cần ưu tiên khôi phục từ khóa giá, tối ưu CTR Homepage và kiểm tra GA4 event tracking.</p>
-      <p className="mt-6 text-[10px] font-black uppercase tracking-widest text-blue-200">Báo cáo được tạo bởi SEO Growth Report System • GSC + GA4 + Keyword Ranking • 03/06/2026</p>
+      <p className="mt-6 text-[10px] font-black uppercase tracking-widest text-blue-200">Báo cáo được tạo bởi Vinalink Media • GSC + GA4 + Keyword Ranking • 03/06/2026</p>
     </section>
   );
 }
