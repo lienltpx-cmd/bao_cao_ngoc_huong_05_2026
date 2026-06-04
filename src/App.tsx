@@ -218,13 +218,8 @@ function App() {
           <img src={agencyLogoUrl} alt="Agency Logo" className="h-8 w-auto object-contain" referrerPolicy="no-referrer" />
           <div>
             <h1 className="text-lg font-black tracking-tight text-brand-navy leading-none uppercase">SEO Growth Report System</h1>
-            <p className="text-[10px] text-brand-red font-black uppercase tracking-wider mt-1">Phân tích tăng trưởng • Cảnh báo rủi ro • Kế hoạch hành động</p>
+            <p className="text-[10px] text-brand-red font-black uppercase tracking-wider mt-1 whitespace-nowrap">Phân tích tăng trưởng • Cảnh báo rủi ro • Kế hoạch hành động</p>
           </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <button onClick={handleDownloadHTML} className="btn-secondary"><Download size={14} /> Xuất HTML</button>
-          <button onClick={handlePrint} className="btn-primary"><FileText size={14} /> Xuất PDF</button>
-          <button onClick={handleCopyHTML} className="btn-danger">{isCopied ? <Check size={14} /> : <Copy size={14} />} {isCopied ? 'Đã sao chép' : 'Sao chép HTML'}</button>
         </div>
       </header>
 
@@ -306,9 +301,9 @@ function VisibilitySection() {
   return (
     <Section title="3. Phân Tích Visibility" icon={<Search size={18} />} subtitle="Website có đang được Google cho thêm cơ hội xuất hiện không?">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <SignalCard tone="success" title="Điểm tích cực" items={["Top 20 tăng từ 33 lên 42 từ khóa", "Top 10 tăng từ 21 lên 23", "Một số từ khóa dịch vụ phục hồi mạnh: cam đất sau bong, phun mí mắt dưới, cấy collagen tươi"]} />
-        <SignalCard tone="danger" title="Điểm cần chú ý" items={["Impressions toàn site giảm -18,7%", "Average position tụt từ 5,3 xuống 7,0", "Desktop tụt từ 8,73 lên 11,80, gần mất trang 1"]} />
-        <SignalCard tone="focus" title="Cơ hội visibility" items={["19 từ khóa ở vị trí 11-20", "'Phun môi collagen giá bao nhiêu' ở vị trí 11", "Nhóm cấy collagen và phun môi giá có intent dịch vụ rõ"]} />
+        <SignalCard className="h-full" tone="success" title="Điểm tích cực" items={["Top 20 tăng từ 33 lên 42 từ khóa", "Top 10 tăng từ 21 lên 23", "Một số từ khóa dịch vụ phục hồi mạnh: cam đất sau bong, phun mí mắt dưới, cấy collagen tươi"]} />
+        <SignalCard className="h-full" tone="danger" title="Điểm cần chú ý" items={["Impressions toàn site giảm -18,7%", "Average position tụt từ 5,3 xuống 7,0", "Desktop tụt từ 8,73 lên 11,80, gần mất trang 1"]} />
+        <SignalCard className="h-full" tone="focus" title="Cơ hội visibility" items={["19 từ khóa ở vị trí 11-20", "'Phun môi collagen giá bao nhiêu' ở vị trí 11", "Nhóm cấy collagen và phun môi giá có intent dịch vụ rõ"]} />
       </div>
     </Section>
   );
@@ -329,6 +324,7 @@ function CoreUpdateSection() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
         <SignalCard
+          className="h-full"
           tone="danger"
           title="Tác động có khả năng liên quan"
           items={[
@@ -338,6 +334,7 @@ function CoreUpdateSection() {
           ]}
         />
         <SignalCard
+          className="h-full"
           tone="focus"
           title="Giới hạn kết luận"
           items={[
@@ -347,6 +344,7 @@ function CoreUpdateSection() {
           ]}
         />
         <SignalCard
+          className="h-full"
           tone="success"
           title="Hướng xử lý theo core update"
           items={[
@@ -392,8 +390,8 @@ function KeywordSection() {
       <div className="grid grid-cols-1 lg:grid-cols-[0.7fr_1.3fr] gap-6">
         <DataTable rows={keywordSummary} />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <SignalCard tone="success" title="Tăng hạng mạnh" items={["'Phun môi màu cam đất sau khi bong': 38 lên 2", "'Có nên phun mí mắt dưới không': 69 lên 13", "'Cấy collagen tươi ở đâu tốt': 47 lên 14", "'Phun môi uy tín Hà Nội': 47 lên 20"]} />
-          <SignalCard tone="danger" title="Tụt hạng nghiêm trọng" items={["'Bảng giá phun môi': 11 xuống 61", "'Phun môi bao nhiêu tiền': 13 xuống 46", "'Triệt lông toàn thân giá bao nhiêu': 24 xuống 55", "'Bắn tàn nhang bao lâu thì rửa mặt được': 27 xuống 82"]} />
+          <SignalCard className="h-full" tone="success" title="Tăng hạng mạnh" items={["'Phun môi màu cam đất sau khi bong': 38 lên 2", "'Có nên phun mí mắt dưới không': 69 lên 13", "'Cấy collagen tươi ở đâu tốt': 47 lên 14", "'Phun môi uy tín Hà Nội': 47 lên 20"]} />
+          <SignalCard className="h-full" tone="danger" title="Tụt hạng nghiêm trọng" items={["'Bảng giá phun môi': 11 xuống 61", "'Phun môi bao nhiêu tiền': 13 xuống 46", "'Triệt lông toàn thân giá bao nhiêu': 24 xuống 55", "'Bắn tàn nhang bao lâu thì rửa mặt được': 27 xuống 82"]} />
         </div>
       </div>
       <SignalCard tone="focus" title="Từ khóa cơ hội vị trí 11-20" items={["'Phun môi collagen giá bao nhiêu' pos 11", "'Phun môi tế bào gốc giá bao nhiêu' pos 12", "'Cấy collagen tươi review' pos 13", "'Cấy collagen tươi ở đâu tốt' pos 14", "'Có nên phun mí mắt dưới không' pos 13"]} />
@@ -405,9 +403,9 @@ function LandingPageSection() {
   return (
     <Section title="7. Phân Tích Landing Page" icon={<Target size={18} />}>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <SignalCard tone="success" title="Trang tăng trưởng tốt" items={["/long-may-co-soi-bac.html: 347 clicks, CTR 6,04%, engagement 38,3 giây", "/not-ruoi-duoi-mat-trai-phu-nu-tot-hay-xau.html: 133 clicks, CTR 1,50%", "/tuong-phu-nu-ham-muon-cao-gioi-chuyen-ay.html: 160 clicks"]} />
-        <SignalCard tone="danger" title="Trang mất hiệu quả" items={["/y-nghia-tung-vi-tri-cua-not-ruoi-duoi-nong-cam-phu-nu.html mất 123 clicks", "/van-menh-cua-not-ruoi-canh-mui-trai-phu-nu.html mất 79 clicks", "/long-may-moc-o-an-duong-co-tot-khong.html mất 62 clicks"]} />
-        <SignalCard tone="focus" title="Cơ hội lớn nhất" items={["Homepage pos 3,66 nhưng CTR chỉ 0,37%", "CTR kỳ vọng với vị trí này nên cao hơn nhiều", "Cần tối ưu title/meta description và snippet ngay"]} />
+        <SignalCard className="h-full" tone="success" title="Trang tăng trưởng tốt" items={["/long-may-co-soi-bac.html: 347 clicks, CTR 6,04%, engagement 38,3 giây", "/not-ruoi-duoi-mat-trai-phu-nu-tot-hay-xau.html: 133 clicks, CTR 1,50%", "/tuong-phu-nu-ham-muon-cao-gioi-chuyen-ay.html: 160 clicks"]} />
+        <SignalCard className="h-full" tone="danger" title="Trang mất hiệu quả" items={["/y-nghia-tung-vi-tri-cua-not-ruoi-duoi-nong-cam-phu-nu.html mất 123 clicks", "/van-menh-cua-not-ruoi-canh-mui-trai-phu-nu.html mất 79 clicks", "/long-may-moc-o-an-duong-co-tot-khong.html mất 62 clicks"]} />
+        <SignalCard className="h-full" tone="focus" title="Cơ hội lớn nhất" items={["Homepage pos 3,66 nhưng CTR chỉ 0,37%", "CTR kỳ vọng với vị trí này nên cao hơn nhiều", "Cần tối ưu title/meta description và snippet ngay"]} />
       </div>
       <div className="mt-6">
         <DataTable rows={ctrPages} />
@@ -478,10 +476,10 @@ function Section({ title, subtitle, icon, children }: { title: string; subtitle?
   );
 }
 
-function SignalCard({ title, items, tone }: { title: string; items: string[]; tone: 'success' | 'danger' | 'focus' }) {
+function SignalCard({ title, items, tone, className }: { title: string; items: string[]; tone: 'success' | 'danger' | 'focus'; className?: string }) {
   const color = tone === 'success' ? 'emerald' : tone === 'danger' ? 'rose' : 'blue';
   return (
-    <div className={cn('glass-card p-5 h-full', tone === 'danger' && 'bg-rose-50/50', tone === 'success' && 'bg-emerald-50/40', tone === 'focus' && 'bg-blue-50/40')}>
+    <div className={cn('glass-card p-5', tone === 'danger' && 'bg-rose-50/50', tone === 'success' && 'bg-emerald-50/40', tone === 'focus' && 'bg-blue-50/40', className)}>
       <h3 className={cn('text-xs font-black uppercase tracking-widest mb-4', color === 'emerald' ? 'text-emerald-700' : color === 'rose' ? 'text-rose-700' : 'text-brand-navy')}>{title}</h3>
       <ul className="space-y-3">
         {items.map((item) => <li key={item} className="flex gap-2 text-sm leading-relaxed text-slate-700"><span className={cn('mt-2 h-1.5 w-1.5 rounded-full shrink-0', color === 'emerald' ? 'bg-emerald-500' : color === 'rose' ? 'bg-brand-red' : 'bg-brand-navy')} />{item}</li>)}
